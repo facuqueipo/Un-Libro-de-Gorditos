@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Libro de Gorditos 🤍🐷</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- PORTADA DEL LIBRO -->
+    <div id="cover">
+        <div class="spine-detail"></div>
+        <div class="corner corner-top-left"></div>
+        <div class="corner corner-top-right"></div>
+        <div class="corner corner-bottom-left"></div>
+        <div class="corner corner-bottom-right"></div>
+
+        <div class="cover-content">
+            <h1 class="cover-title">Un Libro de Gorditos</h1>
+            <div class="title-divider">✦ 🤍 ✦</div>
+            <p class="cover-subtitle">Te amo con todo lo que soy amor mio</p>
+            
+            <div class="cover-actions">
+                <button id="open-btn" type="button" onclick="document.getElementById('cover').classList.add('hidden'); document.getElementById('book-container').classList.remove('hidden');">
+                    Abrir Libro ✨
+                </button>
+                
+                <div class="counter-compact">
+                    💖 <span id="timer-compact">0 días, 00:00:00</span> juntos
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DEL LIBRO (PÁGINAS) -->
+    <div id="book-container" class="hidden">
+        <div class="top-controls">
+            <button id="add-memory-btn" type="button">✨ + Nuevo Recuerdo</button>
+            <button id="close-btn" type="button" onclick="document.getElementById('book-container').classList.add('hidden'); document.getElementById('cover').classList.remove('hidden');">
+                Cerrar ✖
+            </button>
+        </div>
+
+        <div id="pages-wrapper"></div>
+
+        <div class="book-nav">
+            <button id="prev-btn" type="button" onclick="window.changePage(-1)">← Anterior</button>
+            <button id="next-btn" type="button" onclick="window.changePage(1)">Siguiente →</button>
+        </div>
+    </div>
+
+    <!-- MODAL AGREGAR / EDITAR RECUERDO -->
+    <div id="modal-form" class="hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Agregar Nuevo Recuerdo 💙</h3>
+            
+            <form id="memory-form">
+                <div class="form-group">
+                    <label for="memory-title">Título del recuerdo:</label>
+                    <input type="text" id="memory-title" placeholder="Ej: Nuestra primer merienda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memory-date">Fecha:</label>
+                    <input type="date" id="memory-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memory-food">¿Qué comieron/tomaron? (separado por comas):</label>
+                    <input type="text" id="memory-food" placeholder="Ej: Cafe con leche, Medialunas, Tostado de jamon y queso">
+                </div>
+
+                <div class="form-group">
+                    <label for="memory-rating">Puntuación del momento:</label>
+                    <select id="memory-rating">
+                        <option value="5">🤍🤍🤍🤍🤍 (5/5 - Excelente)</option>
+                        <option value="4">🤍🤍🤍🤍♡ (4/5 - Muy bueno)</option>
+                        <option value="3">🤍🤍🤍♡♡ (3/5 - Lindo)</option>
+                        <option value="2">🤍🤍♡♡♡ (2/5 - Regular)</option>
+                        <option value="1">🤍♡♡♡♡ (1/5 - Meh)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="memory-file-input">Seleccionar foto(s):</label>
+                    <input type="file" id="memory-file-input" multiple accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="memory-location">📍 Lugar / Ubicación:</label>
+                    <input type="text" id="memory-location" placeholder="Ej: Restaurante El Faro, Buenos Aires">
+                </div>
+
+                <div class="form-group">
+                    <label for="memory-desc">Mensaje / Historia:</label>
+                    <textarea id="memory-desc" rows="4" placeholder="Escribe el mensaje aquí..."></textarea>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="button" id="cancel-form-btn" onclick="document.getElementById('modal-form').classList.add('hidden'); document.getElementById('modal-form').style.display='none';">Cancelar</button>
+                    <button type="submit" id="save-form-btn">Guardar en el Libro ✨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX PARA VER FOTOS AMPLIADAS -->
+    <div id="photo-lightbox" class="lightbox-overlay hidden">
+        <div class="lightbox-content">
+            <span id="close-lightbox" class="lightbox-close">&times;</span>
+            <div class="lightbox-polaroid">
+                <img id="lightbox-img" src="" alt="Foto en primer plano">
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

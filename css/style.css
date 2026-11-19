@@ -1,0 +1,713 @@
+/* ==========================================
+   1. RESET Y ESTILOS BASE
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #EFE6D5;
+    background-image: radial-gradient(#D3C5B1 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #4A4036;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   2. PORTADA Y CONTENEDOR DEL LIBRO
+   ========================================== */
+#cover {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 580px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    cursor: pointer;
+    overflow: hidden;
+    background-color: #8C7A6B;
+    background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.25) 100%);
+    background-size: 8px 8px, 100% 100%;
+    border: 3px solid #C5A059;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.35),
+        inset 0 0 30px rgba(0, 0, 0, 0.4); 
+}
+
+#cover::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    border: 2px dashed rgba(197, 160, 89, 0.5);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+#cover::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(255, 255, 255, 0.1) 70%, transparent 100%);
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+}
+
+#cover h1 {
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+    font-family: 'Playfair Display', serif;
+    color: #FFFDF7;
+}
+
+#open-btn {
+    margin-top: 30px;
+    background-color: #FAF7F0;
+    color: #5A4E3E;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+#book-container {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.top-controls {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.top-controls button {
+    background-color: #FAF7F0;
+    color: #5A4E3E;
+    border: 2px solid #D8CEB9;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.top-controls button:hover {
+    background-color: #8C7A6B;
+    color: #FFF;
+    border-color: #8C7A6B;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   3. HOJA / PÁGINA (ESTRUCTURA DE HOJA SCRAPBOOK)
+   ========================================== */
+#pages-wrapper {
+    width: 100%;
+    min-height: 580px;
+}
+
+.page {
+    display: none;
+    background-color: #FAF7F0;
+    border-radius: 4px;
+    padding: 25px 30px;
+    min-height: 580px;
+    border-left: 12px solid #E3D7C1;
+    box-shadow: 0 15px 35px rgba(60, 45, 30, 0.15), inset 0 0 40px rgba(180, 160, 130, 0.2);
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+}
+
+.page.active {
+    display: flex;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed #E3D7C1;
+    margin-bottom: 15px;
+    z-index: 5;
+    position: relative;
+}
+
+.page-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #8C7A6B;
+    font-weight: 600;
+    font-style: italic;
+    position: relative;
+    z-index: 10;
+}
+
+.btn-edit-action, .btn-delete-action {
+    border: none;
+    padding: 6px 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.btn-edit-action {
+    background-color: #E8DFCA;
+    color: #5A4E3E;
+    margin-right: 6px;
+}
+
+.btn-delete-action {
+    background-color: #F3D1D1;
+    color: #8B3A3A;
+}
+
+.btn-edit-action:hover, .btn-delete-action:hover {
+    transform: scale(1.05);
+}
+
+.page-title-banner {
+    text-align: center;
+    margin-bottom: 20px;
+    z-index: 5;
+}
+
+.page-title-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: #3B3228;
+    line-height: 1.2;
+}
+
+.page-title-banner .date {
+    display: block;
+    font-family: 'Courier New', monospace;
+    font-size: 0.88rem;
+    color: #A09080;
+    margin-top: 4px;
+}
+
+.memory-location-tag {
+    margin-top: 4px;
+    font-weight: 600;
+    color: #b85b56;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   4. LAYOUT GRID EN 2 COLUMNAS AMPLIAS
+   ========================================== */
+.page-body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+    width: 100%;
+    margin-top: 5px;
+    z-index: 4;
+}
+
+.grid-col-photos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.grid-col-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* ==========================================
+   5. GALERÍA SCRAPBOOK & POLAROID
+   ========================================== */
+.scrapbook-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    width: 100%;
+}
+
+.polaroid-frame {
+    position: relative;
+    width: 100%;
+    max-width: 240px;
+    background: #FFFFFF;
+    padding: 10px 10px 26px 10px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    border: 1px solid #EAE6DF;
+    transition: transform 0.25s ease, z-index 0.25s;
+    cursor: pointer;
+    transform: rotate(-2deg);
+}
+
+.scrapbook-gallery .polaroid-frame:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid-frame::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 25%;
+    width: 50%;
+    height: 18px;
+    background-color: rgba(225, 210, 180, 0.75);
+    border: 1px dashed rgba(180, 160, 130, 0.4);
+    transform: rotate(-2deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    z-index: 5;
+}
+
+.polaroid-frame:hover {
+    transform: scale(1.05) rotate(0deg);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.polaroid-frame img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+}
+
+.scrapbook-gallery.single-photo .polaroid-frame {
+    max-width: 260px;
+}
+.scrapbook-gallery.single-photo .polaroid-frame img {
+    height: 200px;
+}
+
+/* ==========================================
+   6. TICKET DE MENÚ & NOTAS
+   ========================================== */
+.menu-receipt {
+    background: #FFFDF9;
+    border: 1px dashed #C5A059;
+    border-radius: 6px;
+    padding: 12px 16px;
+    width: 100%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    position: relative;
+    transform: rotate(-1deg);
+}
+
+.receipt-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #8C7A6B;
+    text-align: center;
+    border-bottom: 1px dashed #E3D7C1;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.menu-receipt ul {
+    list-style: none;
+}
+
+.menu-receipt li {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    color: #4A3E33;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-receipt .bullet {
+    color: #C5A059;
+    font-size: 0.8rem;
+}
+
+.memory-note-box {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 14px 18px;
+    border-radius: 6px;
+    border: 1px dashed #c0b2a3;
+    position: relative;
+    width: 100%;
+}
+
+.memory-note-box p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.45rem;
+    line-height: 1.3;
+    color: #382C23;
+    white-space: pre-wrap;
+}
+
+.hearts-rating {
+    font-size: 1.1rem;
+    margin-top: 8px;
+    text-align: right;
+}
+
+.book-nav {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 20px;
+    z-index: 5;
+}
+
+.book-nav button {
+    background-color: #8C7A6B;
+    color: #FAF7F0;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(140, 122, 107, 0.3);
+    transition: all 0.2s ease;
+}
+
+.book-nav button:hover {
+    background-color: #736254;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   7. STICKERS DECORATIVOS & LIMPIEZA
+   ========================================== */
+.scrapbook-sticker {
+    position: absolute;
+    font-size: 2.2rem;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.85;
+    filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.15));
+    z-index: 2;
+}
+
+/* Ocultar cualquier sticker conflictivo en la esquina superior izquierda */
+.sticker-left-top,
+.stk-top-left,
+.page > .sticker-left-top {
+    display: none !important;
+}
+
+.sticker-right-top { top: 50px; right: 10px; transform: rotate(18deg); }
+.sticker-left-bottom { bottom: 20px; left: 15px; transform: rotate(-8deg); }
+.sticker-right-bottom { bottom: 20px; right: 15px; transform: rotate(12deg); }
+
+/* ==========================================
+   8. PRESETS DE HOJA SCRAPBOOK
+   ========================================== */
+
+/* Preset 1: Puntos delicados */
+.page-preset-1 {
+    background-color: #FAF7F0 !important;
+    background-image: radial-gradient(#8C7A6B 0.8px, transparent 0.8px) !important;
+    background-size: 16px 16px !important;
+}
+
+/* Preset 2: Hoja rayada / Kraft cálido */
+.page-preset-2 {
+    background-color: #F4EAD5 !important;
+    background-image: repeating-linear-gradient(#F4EAD5, #F4EAD5 23px, #E2D4B7 24px) !important;
+}
+
+/* Preset 3: Papel cuadriculado sepia */
+.page-preset-3 {
+    background-color: #FAF6ED !important;
+    background-image: linear-gradient(to right, rgba(140, 122, 107, 0.12) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(140, 122, 107, 0.12) 1px, transparent 1px) !important;
+    background-size: 20px 20px !important;
+}
+
+/* Preset 4: Papel Kraft Reciclado */
+.page-preset-4 {
+    background-color: #EFE6D5 !important;
+    background-image: radial-gradient(rgba(140, 122, 107, 0.2) 1px, transparent 0) !important;
+    background-size: 10px 10px !important;
+}
+
+/* Estilos dinámicos para cajas según el preset */
+.page-preset-1 .memory-note-box {
+    background: #FCF8ED !important;
+    border-left: 4px solid #E63946 !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+}
+
+.page-preset-2 .memory-note-box,
+.page-preset-2 .menu-receipt {
+    background: #F2EBD9 !important;
+    border: 1px dashed #A89278 !important;
+}
+
+.page-preset-3 .memory-note-box,
+.page-preset-3 .menu-receipt {
+    background: #FAF6EE !important;
+    border: 1px solid #DCD1BE !important;
+}
+
+.page-preset-4 .memory-note-box {
+    background: #FDFBF7 !important;
+    border-left: 4px solid #B85B56 !important;
+}
+
+/* ==========================================
+   9. MODAL & LIGHTBOX OVERLAYS
+   ========================================== */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+.lightbox-polaroid {
+    background: #ffffff;
+    padding: 16px 16px 48px 16px;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-polaroid img {
+    max-width: 80vw;
+    max-height: 70vh;
+    display: block;
+    object-fit: contain;
+    border-radius: 2px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#modal-form {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(40, 30, 20, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#modal-form > div {
+    background-color: #FAF7F0;
+    border: 2px solid #E8DFCA;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(80, 60, 40, 0.25);
+}
+
+#modal-form h3 {
+    font-family: 'Playfair Display', serif;
+    color: #3B3228;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#memory-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#memory-form input, #memory-form textarea, #memory-rating {
+    width: 100%;
+    padding: 10px;
+    background-color: #FFFCF7;
+    border: 1px solid #D8CEB9;
+    border-radius: 6px;
+    color: #4A4036;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+#cancel-form-btn { background-color: #E8DFCA; color: #5A4E3E; }
+#save-form-btn { background-color: #8C7A6B; color: #FFFFFF; }
+
+/* ==========================================
+   10. ADAPTACIÓN A CELULARES
+   ========================================== */
+@media (max-width: 650px) {
+    body { padding: 8px; }
+    #cover { height: 520px; padding: 20px; }
+    .page { padding: 18px 12px; }
+    .page-body-grid { grid-template-columns: 1fr; gap: 15px; }
+}
+.counter-compact {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin: 15px auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.5px;
+}
+
+#timer-compact {
+    font-weight: bold;
+    color: #ffeaea;
+    font-family: monospace, sans-serif;
+}
+
+/* Contenedor principal de la portada */
+#cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+/* Solapa/Tapa interna donde va el texto */
+.cover-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Empuja el título arriba y las acciones abajo */
+    align-items: center;
+    height: 80%; /* Ocupa el 80% del alto interior */
+    width: 85%;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* Título de la portada */
+.cover-title {
+    font-size: 1.3rem;
+    color: #4a3b32;
+    text-align: center;
+    margin-top: 15px;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+/* Agrupador del botón y el timer (los baja juntos) */
+.cover-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px; /* Controla qué tan abajo quedan */
+}
+
+/* Botón Abrir */
+#open-btn {
+    padding: 10px 25px;
+    font-size: 1rem;
+    border-radius: 25px;
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    font-weight: bold;
+    color: #333;
+    transition: transform 0.2s ease;
+}
+
+#open-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Píldora del contador */
+.counter-compact {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(5px);
+    border: 1px dashed rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+#timer-compact {
+    font-weight: bold;
+    color: #fff;
+    font-family: monospace, sans-serif;
+}
